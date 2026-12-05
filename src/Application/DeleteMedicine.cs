@@ -1,6 +1,7 @@
 using FluentValidation;
 using LanguageExt;
 using MediatR;
+using Unit = LanguageExt.Unit;
 using Pharmacy.Domain;
 
 namespace Pharmacy.Application;
@@ -26,7 +27,7 @@ internal sealed class DeleteMedicineHandler(IMedicineRepository medicines, IUnit
                 {
                     medicines.Remove(medicine);
                     await unitOfWork.SaveAsync(ct);
-                    return (Either<MedicineError, Unit>)Unit.Default;
+                    return (Either<MedicineError, Unit>)default(Unit);
                 },
                 () => Task.FromResult<Either<MedicineError, Unit>>(new MedicineError.NotFound(request.Id)));
         }
