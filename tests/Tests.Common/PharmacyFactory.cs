@@ -13,8 +13,7 @@ namespace Pharmacy.Tests.Common;
 
 public sealed class PharmacyFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
-    private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder()
-        .WithImage("postgres:17-alpine")
+    private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:17-alpine")
         .Build();
 
     public RecordingNotification Notifications { get; } = new();
