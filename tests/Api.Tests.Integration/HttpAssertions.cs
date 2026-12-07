@@ -8,13 +8,16 @@ namespace Pharmacy.Tests.Integration;
 
 internal static class HttpAssertions
 {
-    public static async Task ValidationProblemAsync(HttpResponseMessage response, string field)
+    public static async Task ValidationProblemAsync(HttpResponseMessage response, params string[] fields)
     {
         response.StatusCode.ShouldBe(HttpStatusCode.BadRequest);
         response.Content.Headers.ContentType?.MediaType.ShouldBe("application/problem+json");
         var problem = (await response.Content.ReadFromJsonAsync<ValidationProblemDetails>()).ShouldNotBeNull();
         problem.Status.ShouldBe(400);
-        problem.Errors.Keys.ShouldContain(key => key.Equals(field, StringComparison.OrdinalIgnoreCase));
+        foreach (var field in fields)
+        {
+            problem.Errors.Keys.ShouldContain(key => key.Equals(field, StringComparison.OrdinalIgnoreCase));
+        }
     }
 
     public static async Task MissingCategoriesAsync(HttpResponseMessage response, params Guid[] ids)

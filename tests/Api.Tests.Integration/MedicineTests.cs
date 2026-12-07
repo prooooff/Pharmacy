@@ -117,9 +117,7 @@ public sealed partial class MedicineTests(PharmacyFactory factory)
 
         using var response = await Client.PostAsJsonAsync("/medicines", request);
 
-        await HttpAssertions.ValidationProblemAsync(response, "Input.Title");
-        await HttpAssertions.ValidationProblemAsync(response, "Input.Description");
-        await HttpAssertions.ValidationProblemAsync(response, "Input.CategoryIds");
+        await HttpAssertions.ValidationProblemAsync(response, "Input.Title", "Input.Description", "Input.CategoryIds");
         Factory.Notifications.Sent.ShouldBeEmpty();
     }
 
